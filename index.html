@@ -39,17 +39,18 @@ header button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius
 .st{padding:6px 16px 0}.st button{min-height:38px;padding:0 14px;flex:none}#sd{padding:2px 16px 6px;font-size:14px;flex:none}
 .scroll{flex:1;min-height:0;padding:0;border-top:1px solid #d9dbe4;cursor:grab;touch-action:pan-x pan-y pinch-zoom}.scroll.grab{cursor:grabbing;user-select:none}
 svg{min-width:0;max-width:none;flex:none}
+@media(min-width:1500px){.bar{position:absolute;top:56px;right:0;padding-top:10px}}
 </style></head>
 <body>
 <header><h1><span>砂漠の隊商都市　</span><span>要素の関係図</span></h1><button type="button" id="zo" aria-label="小さくする">−</button><button type="button" id="zi" aria-label="大きくする">＋</button><button type="button" id="z">全体を見る</button></header>
 <div class="bar"><span><i style="background:#00857f"></i>1日の流れ</span><span><i style="background:#d45a00"></i>人との約束</span><span><i style="background:#cf3f58"></i>お金</span><span><i style="background:#9a6a00"></i>その日の運と出来事</span><span><i style="background:#7347c9"></i>バフ</span><span><i class="l"></i>太い線＝本筋</span><span><i class="k"></i>細い線＝寄り道</span></div>
 <div class="st" id="sb"><span>プレイスタイル</span></div>
 <p id="sd" aria-live="polite">押すと、関係する所だけが明るく残る</p>
-<div class="scroll" id="sc"><svg id="m" viewBox="0 0 1900 1580" role="group" aria-label="砂漠のゲームの要素の関係図"></svg></div>
+<div class="scroll" id="sc"><svg id="m" viewBox="0 0 1900 1388" role="group" aria-label="砂漠のゲームの要素の関係図"></svg></div>
 <div id="d" hidden aria-live="polite"><b></b><ul></ul><button type="button">とじる</button></div>
 <script>
 {
-const X=c=>175+(c-1)*310,Y=r=>120+(r-1)*195,C={g:'#00857f',o:'#d45a00',m:'#cf3f58',e:'#9a6a00',b:'#7347c9',q:'#6c7086'};
+const X=c=>175+(c-1)*310,Y=r=>120+(r-1)*168,C={g:'#00857f',o:'#d45a00',m:'#cf3f58',e:'#9a6a00',b:'#7347c9',q:'#6c7086'};
 // 箱： 名前, [列, 段, 形, 色, 見出し, 1行, くわしく]。形 r=四角 p=丸 q=ひし形 h=半分の丸
 const N={
 kenri:[2,0,'r','m','権利を競る','代金は夕方に払う',['土地の権利：その土地の品が売れるたび10%','品の権利：その品が売れるたび15%','一番客の権利：最初のお客さん10人が、選んだ店へ来る','1人1つまで']],
@@ -108,7 +109,7 @@ const R=k=>{const b=box(k);return[b.x+b.w/2,b.y]},L=k=>{const b=box(k);return[b.
 const E=[
 [R('hajime'),L('asa')],[R('asa'),L('mise')],[R('mise'),L('jibun')],[R('jibun'),L('nedan')],[B('nedan'),T('oku')],
 [T('asa',60),[X(2)+60,22],[X(6),22],T('kenri')],[B('asa'),T('yatou')],[B('mise'),T('nashi')],
-[B('yatou'),T('sozai')],[B('nashi'),[X(3),Y(2)+88],[X(2)+60,Y(2)+88],T('sozai',60)],
+[B('yatou'),T('sozai')],[B('nashi'),[X(3),Y(2)+74],[X(2)+60,Y(2)+74],T('sozai',60)],
 [R('sozai'),L('aru')],[R('aru'),L('tsukuru')],[R('tsukuru'),L('oku')],[B('oku'),T('ne')],[B('ne'),T('kau')],
 [B('sozai'),T('amari')],[B('aru'),T('yaku')],[R('yaku'),L('machi')],[T('yaku',-70),[X(3)-70,Y(3)+58*(1-70/118)+5]],[T('machi'),B('tsukuru')],
 [B('yaku'),T('itsu')],[R('itsu'),L('wake')],[B('itsu'),T('ima')],[B('ima'),T('uru')],
@@ -118,9 +119,9 @@ const E=[
 [L('dekigoto'),[20,Y(8)],[20,22],[X(2)-60,22],T('asa',-60)],
 [R('kenri'),[1866,Y(1)],[1866,Y(6)+32],[X(5)+114,Y(6)+32]]
 ];
-const W=[['出す',R('mise'),36,-12],['出さない',B('mise'),42,28],['ある',R('aru'),32,-22],['ない',B('aru'),28,26],['不成立',R('yaku'),36,-12],['成立',B('yaku'),28,30],['あとで',R('itsu'),36,-12],['いま',B('itsu'),28,28],['買う',B('kau'),28,28],['買わない',R('kau'),38,-12],['はい',R('goal'),32,-22],['いいえ',L('goal'),-36,-12]];
+const W=[['出す',R('mise'),36,-12],['出さない',B('mise'),42,28],['ある',R('aru'),32,-22],['ない',B('aru'),28,26],['不成立',R('yaku'),36,-12],['成立',B('yaku'),28,30],['あとで',R('itsu'),36,-12],['いま',B('itsu'),28,28],['買う',B('kau'),40,26],['買わない',R('kau'),38,-12],['はい',R('goal'),32,-22],['いいえ',L('goal'),-36,-12]];
 // 時間帯の帯と名前（夕方だけ右側に入りこむ）
-const Z=`<path fill="#f1f2f6" d="M58 42H1876a14 14 0 0 1 14 14V406a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V56a14 14 0 0 1 14-14z"/><path fill="#f1f2f6" d="M58 434H1876a14 14 0 0 1 14 14V579a14 14 0 0 1-14 14H1264a14 14 0 0 0-14 14V1366a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V448a14 14 0 0 1 14-14z"/><rect fill="#f1f2f6" x="1264" y="607" width="626" height="773" rx="14"/><rect fill="#f1f2f6" x="44" y="1394" width="1846" height="170" rx="14"/>`+[['朝の作戦',175,326],['作業と市',175,521],['夕方',1712,716],['1日の終わり',175,1452]].map(([t,x,y])=>`<text class="z" x="${x}" y="${y}">${t}</text>`).join('');
+const Z=`<path fill="#f1f2f6" d="M58 42H1876a14 14 0 0 1 14 14V352a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V56a14 14 0 0 1 14-14z"/><path fill="#f1f2f6" d="M58 378H1876a14 14 0 0 1 14 14V512a14 14 0 0 1-14 14H1264a14 14 0 0 0-14 14V1192a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V392a14 14 0 0 1 14-14z"/><rect fill="#f1f2f6" x="1264" y="538" width="626" height="668" rx="14"/><rect fill="#f1f2f6" x="44" y="1218" width="1846" height="156" rx="14"/>`+[['朝の作戦',175,Y(2)+11],['作業と市',175,Y(3)+11],['夕方',1712,Y(4)+11],['1日の終わり',175,Y(8)-33]].map(([t,x,y])=>`<text class="z" x="${x}" y="${y}">${t}</text>`).join('');
 // 角を丸めた線
 const path=(p,cut)=>{let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],c=p[i+1];if(!c){const l=Math.hypot(b[0]-a[0],b[1]-a[1]);d+=`L${b[0]-(b[0]-a[0])/l*cut} ${b[1]-(b[1]-a[1])/l*cut}`}else{const q=(m,n)=>{const l=Math.hypot(n[0]-m[0],n[1]-m[1]),k=Math.min(12,l/2);return[m[0]+(n[0]-m[0])/l*k,m[1]+(n[1]-m[1])/l*k]};d+=`L${q(b,a)}Q${b} ${q(b,c)}`}}return d};
 const node=k=>{const [,,f,c,t,s]=N[k],{x,y,w,h}=box(k),main=H.has(k),fill=main?C[c]:U[c],ink=main?'#fff':c=='q'?'#33374a':C[c],edge=main?'':` stroke="${C[c]}" stroke-width="3"`,g=G[k]||[];
@@ -158,8 +159,8 @@ const style=i=>{now=i==now?-1:i;const s=ST[now],on=s&&new Set([...KY,...s[3]]),l
 sb.addEventListener('click',e=>{const g=e.target.closest('button');if(g)style(+g.dataset.i)});
 if(/^#[1-6]$/.test(location.hash))style(location.hash[1]-1);
 // 大きさ：big=読める大きさ、fit=全体が入る大きさ、数=自分で変えた横幅
-const z=document.getElementById('z'),sc=document.getElementById('sc');let mode='big';
-const wide=()=>mode=='fit'?Math.min(sc.clientWidth,sc.clientHeight*1900/1580):mode=='big'?Math.max(sc.clientWidth,1300):mode;
+const z=document.getElementById('z'),sc=document.getElementById('sc');let mode=innerWidth<900?'big':'fit';
+const wide=()=>mode=='fit'?Math.min(sc.clientWidth,sc.clientHeight*1900/1388):mode=='big'?Math.max(1300,Math.min(sc.clientWidth,1500)):mode;
 const size=()=>{const o=m.getBoundingClientRect().width||1,x=(sc.scrollLeft+sc.clientWidth/2)/o,y=(sc.scrollTop+sc.clientHeight/2)/o,w=wide();m.style.width=w+'px';if(typeof mode=='number'){sc.scrollLeft=x*w-sc.clientWidth/2;sc.scrollTop=y*w-sc.clientHeight/2}else sc.scrollTo(0,0);z.textContent=mode=='fit'?'大きく見る':'全体を見る'};
 z.onclick=()=>{mode=mode=='fit'?'big':'fit';size()};
 const zoom=k=>{mode=Math.min(3800,Math.max(320,m.getBoundingClientRect().width*k));size()};
