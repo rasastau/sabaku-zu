@@ -36,7 +36,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 header{display:flex;align-items:center;gap:8px;padding:6px 16px;text-align:left}h1{font-size:clamp(15px,4vw,20px);margin-right:auto}h1 span{display:inline-block}
 header button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:8px;background:#fff;color:#22252e;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer;white-space:nowrap}header button:focus-visible{outline:3px solid #22252e}
 .bar,.st{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:none}.bar{padding:8px 16px 0;font-size:13px;gap:16px}.bar i{width:14px;height:14px;flex:none}
-.st{padding:6px 16px 0}.st button{min-height:38px;padding:0 14px;flex:none}#sd{padding:2px 16px 6px;font-size:14px;flex:none}
+.st{padding:6px 16px 0}.st button{min-height:46px;padding:4px 16px;flex:none;border-radius:12px;line-height:1.25;text-align:center}.st b{display:block;font-size:16px;font-weight:900}.st small{display:block;font-size:12px;font-weight:700}#sd{padding:2px 16px 6px;font-size:14px;flex:none}
 .scroll{flex:1;min-height:0;padding:0;border-top:1px solid #d9dbe4;cursor:grab;touch-action:pan-x pan-y pinch-zoom}.scroll.grab{cursor:grabbing;user-select:none}
 svg{min-width:0;max-width:none;flex:none}
 @media(min-width:1500px){.bar{position:absolute;top:56px;right:0;padding-top:10px}}
@@ -140,16 +140,16 @@ m.addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key=='E
 d.querySelector('button').onclick=off;
 // プレイスタイル（設計書7章の6つ）： 名前, やり方, 頼る相手, 明るく残す箱と札
 const KY=['hajime','asa','juni','goal','owari','buff','dekigoto','taki'],ST=[
-['コツコツ','店を出さず、素材をたくさん採って渡す','作る人',['mise','nashi','susume','sozai','b_toru','iseki','amari','taisho','aru','yaku','itsu','ima','wake','uru','wakeru']],
-['職人','ミニゲームで極上を作る','素材と免許を持つ人',['sozai','aru','yaku','tsukuru','b_tsukuru','hoshi','oku','ne','kakawaru','kau','wakeru']],
-['勝負師','店を出し、流行を読む','品を置いてくれる人',['mise','jibun','nedan','oku','b_uru','ne','ninki','matsuri','kau','nokori','wakeru']],
-['交渉好き','免許を貸し、人をつなぐ','作る人みんな',['aru','yaku','b_kumu','itsu','ima','wake','uru','ne','kakawaru','wakeru']],
-['経営者','労働者にお金を使い、手間を減らす','免許を貸す人',['yatou','b_yatou','sozai','aru','yaku','tsukuru','oku','ne','kau','wakeru']],
-['一匹おおかみ','町から買い、1人でやる','なし',['sozai','aru','machi','tsukuru','oku','ne','kau','wakeru']]];
+['井戸掘り','店を出さず、素材をたくさん採って渡す','作る人',['mise','nashi','susume','sozai','b_toru','iseki','amari','taisho','aru','yaku','itsu','ima','wake','uru','wakeru'],'たくさん採る'],
+['窯守り','ミニゲームで極上を作る','素材と免許を持つ人',['sozai','aru','yaku','tsukuru','b_tsukuru','hoshi','oku','ne','kakawaru','kau','wakeru'],'極上を作る'],
+['風読み','店を出し、流行を読む','品を置いてくれる人',['mise','jibun','nedan','oku','b_uru','ne','ninki','matsuri','kau','nokori','wakeru'],'店で売る'],
+['結び手','免許を貸し、人をつなぐ','作る人みんな',['aru','yaku','b_kumu','itsu','ima','wake','uru','ne','kakawaru','wakeru'],'免許を貸す'],
+['隊商頭','労働者にお金を使い、手間を減らす','免許を貸す人',['yatou','b_yatou','sozai','aru','yaku','tsukuru','oku','ne','kau','wakeru'],'人を雇う'],
+['砂狐','町から買い、1人でやる','なし',['sozai','aru','machi','tsukuru','oku','ne','kau','wakeru'],'1人でやる']];
 // 線の両はしの箱（E と同じ順番）と、言葉が付く線の番号（W と同じ順番）
 const EK='hajime asa,asa mise,mise jibun,jibun nedan,nedan oku,asa kenri,asa yatou,mise nashi,yatou sozai,nashi sozai,sozai aru,aru tsukuru,tsukuru oku,oku ne,ne kau,sozai amari,aru yaku,yaku machi,yaku aru,machi tsukuru,yaku itsu,itsu wake,itsu ima,ima uru,amari uru,uru juni,wake wakeru,kau nokori,nokori wakeru,kau wakeru,wakeru juni,juni goal,goal owari,goal buff,buff dekigoto,dekigoto asa,kenri wakeru'.split(',').map(x=>x.split(' ')),WE=[2,7,11,16,17,20,21,22,29,27,32,33];
 const sb=document.getElementById('sb'),sd=document.getElementById('sd'),sd0=sd.textContent;let now=-1;
-sb.insertAdjacentHTML('beforeend',ST.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${s[0]}</button>`).join(''));
+sb.insertAdjacentHTML('beforeend',ST.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><b>${s[0]}</b><small>${s[4]}</small></button>`).join(''));
 const style=i=>{now=i==now?-1:i;const s=ST[now],on=s&&new Set([...KY,...s[3]]),lit=j=>!s||EK[j].every(k=>on.has(k));
  m.querySelectorAll('.n').forEach(e=>e.classList.toggle('off',!!s&&!on.has(e.dataset.k)));
  m.querySelectorAll('.e').forEach((e,j)=>e.classList.toggle('off',!lit(j)));
