@@ -31,11 +31,18 @@ svg text{font-family:inherit;text-anchor:middle;fill:#fff}
 #d{position:fixed;inset:auto 0 0;background:#fff;border-top:4px solid #22252e;padding:18px 76px max(20px,env(safe-area-inset-bottom)) 20px;max-height:52vh;overflow:auto}
 #d[hidden]{display:none}#d b{font-size:19px;font-weight:900}#d ul{margin:6px 0 0;padding-left:1.2em}
 #d button{position:absolute;top:10px;right:12px;min-height:44px;font:inherit;font-weight:700;border:0;background:none;color:#4b4f63;cursor:pointer}
-</style>
-</head>
+/* 図を主役にする：上は細く、残りの画面を全部、図に使う */
+html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:6px 16px;text-align:left}h1{font-size:clamp(15px,4vw,20px);margin-right:auto}h1 span{display:inline-block}
+header button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:8px;background:#fff;color:#22252e;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer;white-space:nowrap}header button:focus-visible{outline:3px solid #22252e}
+.bar,.st{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:none}.bar{padding:8px 16px 0;font-size:13px;gap:16px}.bar i{width:14px;height:14px;flex:none}
+.st{padding:6px 16px 0}.st button{min-height:38px;padding:0 14px;flex:none}#sd{padding:2px 16px 6px;font-size:14px;flex:none}
+.scroll{flex:1;min-height:0;padding:0;border-top:1px solid #d9dbe4;cursor:grab;touch-action:pan-x pan-y pinch-zoom}.scroll.grab{cursor:grabbing;user-select:none}
+svg{min-width:0;max-width:none;flex:none}
+</style></head>
 <body>
-<header><h1>砂漠の隊商都市　要素の関係図</h1></header>
-<div class="bar"><span><i style="background:#00857f"></i>1日の流れ</span><span><i style="background:#d45a00"></i>人との約束</span><span><i style="background:#cf3f58"></i>お金</span><span><i style="background:#9a6a00"></i>その日の運と出来事</span><span><i style="background:#7347c9"></i>バフ</span><span><i class="l"></i>太い線＝本筋</span><span><i class="k"></i>細い線＝寄り道</span><button type="button" id="z">全体を見る</button></div>
+<header><h1><span>砂漠の隊商都市　</span><span>要素の関係図</span></h1><button type="button" id="zo" aria-label="小さくする">−</button><button type="button" id="zi" aria-label="大きくする">＋</button><button type="button" id="z">全体を見る</button></header>
+<div class="bar"><span><i style="background:#00857f"></i>1日の流れ</span><span><i style="background:#d45a00"></i>人との約束</span><span><i style="background:#cf3f58"></i>お金</span><span><i style="background:#9a6a00"></i>その日の運と出来事</span><span><i style="background:#7347c9"></i>バフ</span><span><i class="l"></i>太い線＝本筋</span><span><i class="k"></i>細い線＝寄り道</span></div>
 <div class="st" id="sb"><span>プレイスタイル</span></div>
 <p id="sd" aria-live="polite">押すと、関係する所だけが明るく残る</p>
 <div class="scroll" id="sc"><svg id="m" viewBox="0 0 1900 1580" role="group" aria-label="砂漠のゲームの要素の関係図"></svg></div>
@@ -150,8 +157,22 @@ const style=i=>{now=i==now?-1:i;const s=ST[now],on=s&&new Set([...KY,...s[3]]),l
  sd.textContent=s?`${s[1]}　頼る相手：${s[2]}`:sd0};
 sb.addEventListener('click',e=>{const g=e.target.closest('button');if(g)style(+g.dataset.i)});
 if(/^#[1-6]$/.test(location.hash))style(location.hash[1]-1);
-const z=document.getElementById('z'),sc=document.getElementById('sc');
-z.onclick=()=>{z.textContent=sc.classList.toggle('fit')?'大きく見る':'全体を見る'};
+// 大きさ：big=読める大きさ、fit=全体が入る大きさ、数=自分で変えた横幅
+const z=document.getElementById('z'),sc=document.getElementById('sc');let mode='big';
+const wide=()=>mode=='fit'?Math.min(sc.clientWidth,sc.clientHeight*1900/1580):mode=='big'?Math.max(sc.clientWidth,1300):mode;
+const size=()=>{const o=m.getBoundingClientRect().width||1,x=(sc.scrollLeft+sc.clientWidth/2)/o,y=(sc.scrollTop+sc.clientHeight/2)/o,w=wide();m.style.width=w+'px';if(typeof mode=='number'){sc.scrollLeft=x*w-sc.clientWidth/2;sc.scrollTop=y*w-sc.clientHeight/2}else sc.scrollTo(0,0);z.textContent=mode=='fit'?'大きく見る':'全体を見る'};
+z.onclick=()=>{mode=mode=='fit'?'big':'fit';size()};
+const zoom=k=>{mode=Math.min(3800,Math.max(320,m.getBoundingClientRect().width*k));size()};
+document.getElementById('zi').onclick=()=>zoom(1.25);document.getElementById('zo').onclick=()=>zoom(.8);
+sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.1:.9)}},{passive:false});
+addEventListener('resize',()=>{if(typeof mode!='number')size()});
+// マウスでつかんで動かす
+let g0=null,moved=false;
+sc.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType=='mouse'&&e.button==0)g0=[e.clientX,e.clientY,sc.scrollLeft,sc.scrollTop]});
+addEventListener('pointermove',e=>{if(!g0)return;const x=e.clientX-g0[0],y=e.clientY-g0[1];if(Math.hypot(x,y)>5){moved=true;sc.classList.add('grab')}if(moved){sc.scrollLeft=g0[2]-x;sc.scrollTop=g0[3]-y}});
+addEventListener('pointerup',()=>{g0=null;sc.classList.remove('grab')});
+sc.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}},true);
+size();
 }
 </script>
 </body>
