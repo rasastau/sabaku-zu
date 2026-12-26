@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砂漠の隊商都市 要素の関係図</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#22252e;font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif}
+header{background:#4468ff;color:#fff;padding:18px 20px;text-align:center}
+h1{font-size:clamp(20px,5vw,30px);font-weight:900;margin:0;line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:16px 20px;font-size:14px;font-weight:700}
+.bar span{display:flex;align-items:center;gap:8px}.bar i{width:18px;height:18px;border-radius:4px}
+.bar i.l{width:34px;height:9px;border-radius:0;background:#22252e}.bar i.k{width:34px;height:3px;border-radius:0;background:#8a8ea3}.bar button{margin-left:auto;font:inherit;border:2px solid #4b4f63;background:#fff;color:#22252e;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+.scroll{overflow:auto;padding:0 0 24px;-webkit-overflow-scrolling:touch}
+svg{display:block;width:100%;min-width:1500px;height:auto;margin:auto;max-width:1900px}
+.fit svg{min-width:0}
+svg text{font-family:inherit;text-anchor:middle;fill:#fff}
+.t{font-size:21px;font-weight:900}.s{font-size:16px;font-weight:700}.g{font-size:15px;font-weight:900}
+.q{font-size:18px;font-weight:900}
+.off{opacity:.16}
+.st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 20px 6px;font-size:15px;font-weight:900}.st span{margin-right:6px}.st button{font:inherit;border:2px solid #4b4f63;background:#fff;color:#22252e;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}.st button[aria-pressed=true]{background:#22252e;border-color:#22252e;color:#fff}.st button:focus-visible{outline:4px solid #4468ff;outline-offset:2px}
+#sd{margin:0;padding:0 20px 14px;font-weight:700}
+.z{font-size:32px;font-weight:900;fill:#4b4f63!important}
+.w{font-size:17px;font-weight:900;fill:#33374a!important}
+.n{cursor:pointer}.n:focus-visible{outline:4px solid #22252e}
+.n.sel .b{stroke:#22252e;stroke-width:5}
+#d{position:fixed;inset:auto 0 0;background:#fff;border-top:4px solid #22252e;padding:18px 76px max(20px,env(safe-area-inset-bottom)) 20px;max-height:52vh;overflow:auto}
+#d[hidden]{display:none}#d b{font-size:19px;font-weight:900}#d ul{margin:6px 0 0;padding-left:1.2em}
+#d button{position:absolute;top:10px;right:12px;min-height:44px;font:inherit;font-weight:700;border:0;background:none;color:#4b4f63;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>砂漠の隊商都市　要素の関係図</h1></header>
+<div class="bar"><span><i style="background:#00857f"></i>1日の流れ</span><span><i style="background:#d45a00"></i>人との約束</span><span><i style="background:#cf3f58"></i>お金</span><span><i style="background:#9a6a00"></i>その日の運と出来事</span><span><i style="background:#7347c9"></i>バフ</span><span><i class="l"></i>太い線＝本筋</span><span><i class="k"></i>細い線＝寄り道</span><button type="button" id="z">全体を見る</button></div>
+<div class="st" id="sb"><span>プレイスタイル</span></div>
+<p id="sd" aria-live="polite">押すと、関係する所だけが明るく残る</p>
+<div class="scroll" id="sc"><svg id="m" viewBox="0 0 1900 1580" role="group" aria-label="砂漠のゲームの要素の関係図"></svg></div>
+<div id="d" hidden aria-live="polite"><b></b><ul></ul><button type="button">とじる</button></div>
+<script>
+{
+const X=c=>175+(c-1)*310,Y=r=>120+(r-1)*195,C={g:'#00857f',o:'#d45a00',m:'#cf3f58',e:'#9a6a00',b:'#7347c9',q:'#6c7086'};
+// 箱： 名前, [列, 段, 形, 色, 見出し, 1行, くわしく]。形 r=四角 p=丸 q=ひし形 h=半分の丸
+const N={
+kenri:[2,0,'r','m','権利を競る','代金は夕方に払う',['土地の権利：その土地の品が売れるたび10%','品の権利：その品が売れるたび15%','一番客の権利：最初のお客さん10人が、選んだ店へ来る','1人1つまで']],
+hajime:[1,1,'p','g','始まり','500G・土地・免許',['全員500Gから','くじで、得意な土地1つと免許1つ','4人に足りなければボットが入る（順位には入らない）']],
+asa:[2,1,'r','g','朝の作戦','60秒',['店、労働者、権利を決める','人気の土地が毎日変わる。2日目からは、順位が下のほうの人の土地']],
+mise:[3,1,'q','q','店を出す？','',['出すと、試合の終わりまで使える']],
+jibun:[4,1,'r','g','自分の店','100〜150G',['人数が多いほど高い','自分の品は、店の分け前を引かれない','人の品が売れると15%もらえる']],
+nedan:[5,2,'r','g','値段を選ぶ','安め・ふつう・高め',['安め ×0.9（買う割合100%）','ふつう ×1（90%）','高め ×1.1（70%）','夕方は下げるだけ']],
+yatou:[2,2,'r','g','労働者を雇う','100G・130G',['採集100G：1日2つ採る','加工130G：自分の免許の品を1日3つ作る','1人ずつ、試合の終わりまで働く']],
+nashi:[3,2,'r','g','店なしで進む','採る量 +20%',['夕方に、お客さんへ品をすすめられる']],
+b_yatou:[1,2,'p','b','バフ「雇う」','',['労働者が素材の6割も持ってくる','その日だけ労働者が1人ふえる','労働者の品が4回に1回「極上」','採集の労働者が好きな土地で採れる']],
+hoshi:[4,2,'h1','e','星のかけら','',['星が落ちた日に、1人1つ拾える','使うと出来が1段上がり、売値も +10%','町に40G、人に60Gで売れる']],
+b_tsukuru:[4,2,'h2','b','バフ「作る」','',['自分が作った品の売値 +10%','ミニゲームを3回までやり直せる','必ず「上出来」以上','2品まで素材1つで作れる']],
+iseki:[1,3,'u','e','砂の下の遺跡','',['どの素材も採れる','1日4回。出た日から最後まで','ミニゲームは2回']],
+b_toru:[1,3,'l','b','バフ「採る」','',['採る量 +100%','自分の素材を使った品の売値 +30%','人気の土地の素材を2個もらう','大口注文が2倍の値段']],
+sozai:[2,3,'r','g','素材を採る','銅・塩・乳・魚',['ミニゲーム。極上なら2つ、失敗なら0','得意な土地は1回、ほかの土地は2回遊ぶ']],
+aru:[3,3,'q','q','素材と免許がある？','',['1品に、素材2つと免許1回分がいる']],
+tsukuru:[4,3,'r','g','品を作る','ミニゲーム',['極上 ×1.2、上出来 ×1、まずまず ×0.85','失敗しても、材料は減らない','免許は、料理・窯焼き・荷造り・細工。品は12']],
+oku:[5,3,'r','g','店に置く','自分・人・町の店',['人の店は15%を店の人へ','町の店は15%を町へ','置き忘れた品は、町の店に並ぶ']],
+b_uru:[6,3,'p','b','バフ「売る」','',['自分の店の品の売値 +80%','流行の答えが朝に分かる','自分の店の売れ残りが8割の値段','最初のお客さん5人が自分の店へ']],
+amari:[1,4,'r','m','余りを売る','大口 1つ30G',['町の大口注文','11個目からは50G','1日20個まで']],
+machi:[2,4,'r','m','町で買う','110G・120G',['素材は1つ110G','免許は1回120G','約束より高い']],
+yaku:[3,4,'r','o','約束する','素材・免許・星',['作業と市の間だけ','成立したら破れない','免許は1日3〜6回まで貸せる']],
+kakawaru:[4,4,'r','o','関わる人が増える','1人 +15%',['素材を出した人、免許を貸した人、店の人','1つの品に関わる人が多いほど、高く売れる']],
+ne:[5,4,'r','g','売値が決まる','もと 135〜155G',['人数が多いほど、もとの値段は安い','出来、値段、関わる人、人気、流行、バフをぜんぶかける']],
+ninki:[6,4,'u','e','人気・流行','',['人気の土地の品 +30%','流行の品 +25%、不人気の品 −25%','流行は、買う割合も15%動かす']],
+matsuri:[6,4,'l','e','祭りの夜・隊商','',['祭りの夜：お客さんが1.5倍、流行の品がさらに +20%','旅の隊商：決まった1品の売値 +30%']],
+taisho:[1,5,'p','e','隊商・水路の修理','',['旅の隊商：決まった素材を1つ75G、4つまで、90秒だけ','水路の修理：みんなで集めて届けば1つ60G、1人2つまで。届かなければ半分戻る']],
+ima:[2,5,'r','o','その場で払う','70G・90G',['素材70G、免許90G、星60G','安め・高めで20%動く']],
+itsu:[3,5,'q','q','いつ払う？','',['申し込む人が選ぶ','星のかけらは「いま」だけ']],
+wake:[4,5,'r','o','売れたら分け前','17%・29%',['素材1つ17%、免許29%','使わなかった素材は、夕方に持ち主へ戻る']],
+susume:[6,5,'r','g','品をすすめる','当たれば必ず買う',['店を出さない人だけ','当たると売値 +10%','町の品なら10G。1日10回まで','外れたら10秒休み']],
+hairu:[2,6,'r','m','お金が入る','',['余りを売った分','約束でその場でもらった分']],
+b_kumu:[3,6,'p','b','バフ「組む」','',['貸した分け前 +70%','免許を4回多く貸せて、貸すたびに30G','その場でもらう額 +50%','約束1件ごとに、自分と相手に20G']],
+kau:[5,6,'q','q','お客さんが買う？','',['お金は1人あたり1950G分。全員で取り合う','来る人数は、並んだ品の1.6倍','1つの店は1晩4000Gまで']],
+nokori:[6,6,'r','m','売れ残り','町が4割で買う',['夕方の終わりに、町が売値の4割で引き取る']],
+owari:[1,7,'p','g','終わり','1位の勝ち',['お金がいちばん多い人の勝ち','ほかに賞が4つ：助けた、極上、約束、追い上げ']],
+goal:[2,7,'q','q','2500G か 3日目？','',['1日の終わりに確かめる']],
+juni:[3,7,'r','m','お金と順位','全員に見える',['いつでも、全員の額が見える']],
+wakeru:[4,7,'r','m','お金を分ける','残りは作った人へ',['① 権利の持ち主 10%・15%','② 素材を出した人 17%','③ 免許を貸した人 29%','④ 店の人 15%','⑤ 残りは作った人','②と③は「売れたら分け前」の時だけ']],
+ureta:[5,7,'r','g','売れた','',['売値が、そのままお金になる']],
+dekigoto:[1,8,'p','e','次の日の出来事','5つのうち1つ',['旅の隊商','祭りの夜','水路の修理','砂の下の遺跡','星が落ちた夜','2日目と3日目に1つずつ']],
+buff:[2,8,'r','b','バフを選ぶ','下の順位から先に',['1位は選べない','下の順位ほど強い','次の1日だけ効く','全部で20個。紫の丸に分けてある']],
+taki:[3,8,'p','g','滝の水が増える','',['1位のお金が増えるほど、街の滝の水が増える']],
+tsuko:[4,8,'r','m','権利の持ち主へ','10%・15%',['朝の競りで勝った人に入る']]
+};
+N.uru=[1,1,'r','m','お金が入る','すぐもらえる分',N.hairu[6]];
+// 置く場所 [列, 段]
+const P={hajime:[1,1],asa:[2,1],mise:[3,1],jibun:[4,1],nedan:[5,1],kenri:[6,1],yatou:[2,2],nashi:[3,2],sozai:[2,3],aru:[3,3],tsukuru:[4,3],oku:[5,3],amari:[2,4],yaku:[3,4],machi:[4,4],ne:[5,4],itsu:[3,5],wake:[4,5],kau:[5,5],nokori:[6,5],ima:[3,6],wakeru:[5,6],uru:[3,7],juni:[5,7],dekigoto:[3,8],buff:[4,8],goal:[5,8],owari:[6,8]};
+// 箱の中に入れる札（その箱に効く物）
+const G={yatou:[['b_yatou','バフ「雇う」']],nashi:[['susume','品をすすめる']],sozai:[['b_toru','バフ「採る」'],['iseki','遺跡']],tsukuru:[['b_tsukuru','バフ「作る」'],['hoshi','星']],oku:[['b_uru','バフ「売る」']],yaku:[['b_kumu','バフ「組む」']],amari:[['taisho','隊商・水路の修理']],ne:[['kakawaru','関わる人'],['ninki','人気・流行'],['matsuri','祭りの夜・隊商']],wakeru:[['tsuko','権利の持ち主']],juni:[['taki','滝の水']]};
+// 本筋の箱と線（濃く、太く）。ほかは寄り道（うすく、細く）
+const H=new Set(['hajime','asa','yatou','sozai','aru','tsukuru','oku','ne','kau','wakeru','juni','goal','owari']),HE=new Set([0,6,8,10,11,12,13,14,29,30,31,32]),U={g:'#e0f2f1',o:'#fdeade',m:'#fbe6ea',e:'#f5edda',b:'#ece6f9',q:'#fff'};
+const box=k=>{const [c,r]=P[k],f=N[k][2],g=(G[k]||[]).length;return{x:X(c),y:Y(r),w:f=='q'?236:228,h:f=='q'?116:f=='p'?76:g>2?146:g?116:84}};
+const R=k=>{const b=box(k);return[b.x+b.w/2,b.y]},L=k=>{const b=box(k);return[b.x-b.w/2,b.y]},T=(k,d=0)=>{const b=box(k);return[b.x+d,b.y-b.h/2]},B=(k,d=0)=>{const b=box(k);return[b.x+d,b.y+b.h/2]};
+const E=[
+[R('hajime'),L('asa')],[R('asa'),L('mise')],[R('mise'),L('jibun')],[R('jibun'),L('nedan')],[B('nedan'),T('oku')],
+[T('asa',60),[X(2)+60,22],[X(6),22],T('kenri')],[B('asa'),T('yatou')],[B('mise'),T('nashi')],
+[B('yatou'),T('sozai')],[B('nashi'),[X(3),Y(2)+88],[X(2)+60,Y(2)+88],T('sozai',60)],
+[R('sozai'),L('aru')],[R('aru'),L('tsukuru')],[R('tsukuru'),L('oku')],[B('oku'),T('ne')],[B('ne'),T('kau')],
+[B('sozai'),T('amari')],[B('aru'),T('yaku')],[R('yaku'),L('machi')],[T('yaku',-70),[X(3)-70,Y(3)+58*(1-70/118)+5]],[T('machi'),B('tsukuru')],
+[B('yaku'),T('itsu')],[R('itsu'),L('wake')],[B('itsu'),T('ima')],[B('ima'),T('uru')],
+[B('amari'),[X(2),Y(7)],L('uru')],[R('uru'),L('juni')],[B('wake'),[X(4),Y(6)],L('wakeru')],
+[R('kau'),L('nokori')],[B('nokori'),[X(6),Y(6)],R('wakeru')],[B('kau'),T('wakeru')],[B('wakeru'),T('juni')],[B('juni'),T('goal')],
+[R('goal'),L('owari')],[L('goal'),R('buff')],[L('buff'),R('dekigoto')],
+[L('dekigoto'),[20,Y(8)],[20,22],[X(2)-60,22],T('asa',-60)],
+[R('kenri'),[1866,Y(1)],[1866,Y(6)+32],[X(5)+114,Y(6)+32]]
+];
+const W=[['出す',R('mise'),36,-12],['出さない',B('mise'),42,28],['ある',R('aru'),32,-22],['ない',B('aru'),28,26],['不成立',R('yaku'),36,-12],['成立',B('yaku'),28,30],['あとで',R('itsu'),36,-12],['いま',B('itsu'),28,28],['買う',B('kau'),28,28],['買わない',R('kau'),38,-12],['はい',R('goal'),32,-22],['いいえ',L('goal'),-36,-12]];
+// 時間帯の帯と名前（夕方だけ右側に入りこむ）
+const Z=`<path fill="#f1f2f6" d="M58 42H1876a14 14 0 0 1 14 14V406a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V56a14 14 0 0 1 14-14z"/><path fill="#f1f2f6" d="M58 434H1876a14 14 0 0 1 14 14V579a14 14 0 0 1-14 14H1264a14 14 0 0 0-14 14V1366a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14V448a14 14 0 0 1 14-14z"/><rect fill="#f1f2f6" x="1264" y="607" width="626" height="773" rx="14"/><rect fill="#f1f2f6" x="44" y="1394" width="1846" height="170" rx="14"/>`+[['朝の作戦',175,326],['作業と市',175,521],['夕方',1712,716],['1日の終わり',175,1452]].map(([t,x,y])=>`<text class="z" x="${x}" y="${y}">${t}</text>`).join('');
+// 角を丸めた線
+const path=(p,cut)=>{let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],c=p[i+1];if(!c){const l=Math.hypot(b[0]-a[0],b[1]-a[1]);d+=`L${b[0]-(b[0]-a[0])/l*cut} ${b[1]-(b[1]-a[1])/l*cut}`}else{const q=(m,n)=>{const l=Math.hypot(n[0]-m[0],n[1]-m[1]),k=Math.min(12,l/2);return[m[0]+(n[0]-m[0])/l*k,m[1]+(n[1]-m[1])/l*k]};d+=`L${q(b,a)}Q${b} ${q(b,c)}`}}return d};
+const node=k=>{const [,,f,c,t,s]=N[k],{x,y,w,h}=box(k),main=H.has(k),fill=main?C[c]:U[c],ink=main?'#fff':c=='q'?'#33374a':C[c],edge=main?'':` stroke="${C[c]}" stroke-width="3"`,g=G[k]||[];
+ const shape=f=='q'?`<polygon class="b" fill="${fill}"${edge} points="${x-w/2},${y} ${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2}"/>`:`<rect class="b" fill="${fill}"${edge} x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${f=='r'?6:h/2}"/>`;
+ const two={aru:['素材と免許が','ある？'],goal:['2500G か','3日目？'],kau:['お客さんが','買う？']}[k],top=y-h/2+(g.length?0:(h-84)/2);
+ const text=two?`<text class="q" style="fill:${ink}" x="${x}" y="${y-5}">${two[0]}</text><text class="q" style="fill:${ink}" x="${x}" y="${y+19}">${two[1]}</text>`:`<text class="${f=='q'?'q':'t'}" style="fill:${ink}" x="${x}" y="${s?top+37:y+7}">${t}</text>`+(s?`<text class="s" style="fill:${main?'#fff':'#33374a'}" x="${x}" y="${top+63}">${s}</text>`:'');
+ const rows=g.length>2?[g.slice(0,2),g.slice(2)]:g.length?[g]:[];
+ const tags=rows.map((r,i)=>{const ws=r.map(e=>e[1].replace(/[「」・]/g,'').length*15+(e[1].match(/[「」・]/g)||[]).length*13+18);let l=x-(ws.reduce((a,b)=>a+b)+(r.length-1)*6)/2;return r.map((e,n)=>{const v=ws[n],o=`<g class="n" tabindex="0" role="button" data-k="${e[0]}"><rect class="b" x="${l}" y="${top+75+i*33}" width="${v}" height="29" rx="14.5" fill="#fff"/><text class="g" style="fill:${C[N[e[0]][3]]}" x="${l+v/2}" y="${top+95+i*33}">${e[1]}</text></g>`;l+=v+6;return o}).join('')}).join('');
+ return `<g class="n" tabindex="0" role="button" data-k="${k}">${shape}${text}</g>${tags}`};
+const m=document.getElementById('m');
+m.innerHTML=`<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8ea3"/></marker><marker id="h" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.9" markerHeight="2.9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252e"/></marker></defs>`+Z+E.map((p,i)=>HE.has(i)?`<path class="e" d="${path(p,14)}" fill="none" stroke="#22252e" stroke-width="9" marker-end="url(#h)"/>`:`<path class="e" d="${path(p,9)}" fill="none" stroke="#8a8ea3" stroke-width="3.5" marker-end="url(#a)"/>`).join('')+Object.keys(P).map(node).join('')+W.map(([t,p,dx,dy])=>`<text class="w" x="${p[0]+dx}" y="${p[1]+dy}">${t}</text>`).join('');
+const d=document.getElementById('d'),off=()=>{d.hidden=true;m.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))};
+const open=g=>{off();g.classList.add('sel');const v=N[g.dataset.k];d.querySelector('b').textContent=v[4];d.querySelector('ul').innerHTML=v[6].map(x=>`<li>${x}</li>`).join('');d.hidden=false};
+m.addEventListener('click',e=>{const g=e.target.closest('.n');g?open(g):off()});
+m.addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();open(g)}});
+d.querySelector('button').onclick=off;
+// プレイスタイル（設計書7章の6つ）： 名前, やり方, 頼る相手, 明るく残す箱と札
+const KY=['hajime','asa','juni','goal','owari','buff','dekigoto','taki'],ST=[
+['コツコツ','店を出さず、素材をたくさん採って渡す','作る人',['mise','nashi','susume','sozai','b_toru','iseki','amari','taisho','aru','yaku','itsu','ima','wake','uru','wakeru']],
+['職人','ミニゲームで極上を作る','素材と免許を持つ人',['sozai','aru','yaku','tsukuru','b_tsukuru','hoshi','oku','ne','kakawaru','kau','wakeru']],
+['勝負師','店を出し、流行を読む','品を置いてくれる人',['mise','jibun','nedan','oku','b_uru','ne','ninki','matsuri','kau','nokori','wakeru']],
+['交渉好き','免許を貸し、人をつなぐ','作る人みんな',['aru','yaku','b_kumu','itsu','ima','wake','uru','ne','kakawaru','wakeru']],
+['経営者','労働者にお金を使い、手間を減らす','免許を貸す人',['yatou','b_yatou','sozai','aru','yaku','tsukuru','oku','ne','kau','wakeru']],
+['一匹おおかみ','町から買い、1人でやる','なし',['sozai','aru','machi','tsukuru','oku','ne','kau','wakeru']]];
+// 線の両はしの箱（E と同じ順番）と、言葉が付く線の番号（W と同じ順番）
+const EK='hajime asa,asa mise,mise jibun,jibun nedan,nedan oku,asa kenri,asa yatou,mise nashi,yatou sozai,nashi sozai,sozai aru,aru tsukuru,tsukuru oku,oku ne,ne kau,sozai amari,aru yaku,yaku machi,yaku aru,machi tsukuru,yaku itsu,itsu wake,itsu ima,ima uru,amari uru,uru juni,wake wakeru,kau nokori,nokori wakeru,kau wakeru,wakeru juni,juni goal,goal owari,goal buff,buff dekigoto,dekigoto asa,kenri wakeru'.split(',').map(x=>x.split(' ')),WE=[2,7,11,16,17,20,21,22,29,27,32,33];
+const sb=document.getElementById('sb'),sd=document.getElementById('sd'),sd0=sd.textContent;let now=-1;
+sb.insertAdjacentHTML('beforeend',ST.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${s[0]}</button>`).join(''));
+const style=i=>{now=i==now?-1:i;const s=ST[now],on=s&&new Set([...KY,...s[3]]),lit=j=>!s||EK[j].every(k=>on.has(k));
+ m.querySelectorAll('.n').forEach(e=>e.classList.toggle('off',!!s&&!on.has(e.dataset.k)));
+ m.querySelectorAll('.e').forEach((e,j)=>e.classList.toggle('off',!lit(j)));
+ m.querySelectorAll('.w').forEach((e,j)=>e.classList.toggle('off',!lit(WE[j])));
+ sb.querySelectorAll('button').forEach((e,j)=>e.setAttribute('aria-pressed',j==now));
+ sd.textContent=s?`${s[1]}　頼る相手：${s[2]}`:sd0};
+sb.addEventListener('click',e=>{const g=e.target.closest('button');if(g)style(+g.dataset.i)});
+if(/^#[1-6]$/.test(location.hash))style(location.hash[1]-1);
+const z=document.getElementById('z'),sc=document.getElementById('sc');
+z.onclick=()=>{z.textContent=sc.classList.toggle('fit')?'大きく見る':'全体を見る'};
+}
+</script>
+</body>
+</html>
